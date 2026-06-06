@@ -1,0 +1,68 @@
+﻿seed: 82
+save_dir: results/federated_convnext_base_seed82
+
+run_algorithms:
+  - centralized
+  - fedavg
+  - fedprox
+  - fedadam
+  - fedyogi
+
+data:
+  base_dir: data
+  image_size: 224
+  val_ratio: 0.2
+
+  clients:
+    - name: APTOS
+      type: aptos
+      enabled: true
+    - name: DDR
+      type: ddr
+      enabled: true
+    - name: MESSIDOR2
+      type: messidor2
+      enabled: true
+
+  unseen_client:
+    name: IDRiD
+    type: idrid
+    enabled: true
+
+model:
+  name: convnext_base
+  num_classes: 5
+  pretrained: true
+
+centralized:
+  epochs: 100
+
+federated:
+  algorithm: fedavg
+  global_rounds: 100
+  local_epochs: 1
+  mu: 0.01
+  server_optimizer:
+    lr: 1.0
+    beta1: 0.9
+    beta2: 0.99
+    tau: 0.001
+
+training:
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.01
+  num_workers: 4
+
+criterion:
+  name: cross_entropy
+
+optimizer:
+  name: adamw
+
+early_stopping:
+  enabled: true
+  monitor: qwk
+  patience: 10
+  min_delta: 0.0
+  mode: max

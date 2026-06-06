@@ -1,0 +1,145 @@
+﻿seed: 42
+save_dir: results/federated_cv
+
+run_algorithms:
+  - centralized
+  - fedavg
+  - fedprox
+  - fedadagrad
+  - fedadam
+  - fedyogi
+  - fedvga_v1
+  - fedvga_v2
+  - fedvga_v3
+
+cv:
+  n_splits: 5
+
+data:
+  base_dir: data
+  image_size: 224
+
+  clients:
+    - name: APTOS
+      type: aptos
+      enabled: true
+    - name: DDR
+      type: ddr
+      enabled: true
+    - name: MESSIDOR2
+      type: messidor2
+      enabled: true
+
+  unseen_client:
+    name: IDRiD
+    type: idrid
+    enabled: true
+
+model:
+  name: convnext_base
+  num_classes: 5
+  pretrained: true
+
+federated:
+  global_rounds: 100
+  local_epochs: 1
+  method_configs:
+    centralized:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+
+    fedavg:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      aggregation: sample_size_weighted_average
+
+    fedprox:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      aggregation: sample_size_weighted_average
+      mu: 0.01
+
+    fedadagrad:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      client_lr: 0.0001
+      aggregation: sample_size_weighted_average
+      server_optimizer:
+        name: fedadagrad
+        lr: 0.01
+        beta1: 0.0
+        tau: 0.001
+        reference: Reddi_et_al_2021_FedOpt
+        note: server_lr_matched_to_fedadam_and_fedyogi_for_consistency
+
+    fedadam:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      client_lr: 0.0001
+      aggregation: sample_size_weighted_average
+      server_optimizer:
+        name: fedadam
+        lr: 0.01
+        beta1: 0.9
+        beta2: 0.99
+        tau: 0.001
+        reference: Reddi_et_al_2021_Adaptive_Federated_Optimization_CIFAR10
+
+    fedyogi:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      client_lr: 0.0001
+      aggregation: sample_size_weighted_average
+      server_optimizer:
+        name: fedyogi
+        lr: 0.01
+        beta1: 0.9
+        beta2: 0.99
+        tau: 0.001
+        reference: Reddi_et_al_2021_Adaptive_Federated_Optimization_CIFAR10
+
+    fedvga_v1:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      aggregation: validation_guided_sample_size_weighted
+      score: qwk
+
+    fedvga_v2:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      aggregation: validation_guided_sample_size_weighted
+      score: 0.7_qwk_plus_0.3_macro_f1
+
+    fedvga_v3:
+      global_rounds: 100
+      local_epochs: 1
+      client_optimizer: adamw
+      aggregation: validation_guided_sample_size_weighted
+      score: 0.6_qwk_plus_0.3_macro_f1_plus_0.1_accuracy
+
+training:
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.01
+  num_workers: 4
+
+criterion:
+  name: cross_entropy
+
+optimizer:
+  name: adamw
+
+early_stopping:
+  enabled: true
+  monitor: qwk
+  patience: 10
+  min_delta: 0.0
+  mode: max

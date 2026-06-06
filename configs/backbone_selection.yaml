@@ -1,0 +1,60 @@
+﻿seed: 42
+
+save_dir: "results/backbone_selection"
+
+data:
+  base_dir: "data"
+  val_ratio: 0.2
+  image_size: 224
+  datasets:
+    - name: "APTOS"
+      type: "aptos"
+      enabled: true
+
+    - name: "DDR"
+      type: "ddr"
+      enabled: true
+
+    - name: "MESSIDOR2"
+      type: "messidor2"
+      enabled: true
+
+    - name: "IDRiD"
+      type: "idrid"
+      enabled: false
+
+model:
+  num_classes: 5
+  candidates:
+    - "resnet50"
+    - "deit_small_patch16_224"
+    - "swin_tiny_patch4_window7_224"
+    - "convnext_tiny"
+    - "convnext_small"
+    - "convnext_base"
+    - "resnext50_32x4d"
+    - "resnext101_32x8d"
+    - "resnext101_64x4d"
+    - "regnety_016"
+    - "regnety_032"
+    - "regnetx_032"
+
+training:
+  batch_size: 32
+  epochs: 100
+  lr: 0.0001
+  weight_decay: 0.01
+  num_workers: 4
+
+criterion:
+  name: "cross_entropy"
+
+optimizer:
+  name: "adamw"
+
+early_stopping:
+  enabled: true
+  monitor: "qwk"
+  mode: "max"
+  patience: 10
+  min_delta: 0.0

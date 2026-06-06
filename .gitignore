@@ -1,0 +1,31 @@
+# Python / environments
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+env/
+
+# Local data and experiment outputs
+data/
+results/
+paper_results/
+backbone_selection_results/
+leg_results/
+figures/
+*.pth
+*.pt
+*.ckpt
+*.log
+
+# Notebook/runtime artifacts
+.ipynb_checkpoints/
+*.tmp
+*.temp
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
