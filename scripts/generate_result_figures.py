@@ -73,9 +73,9 @@ METHOD_LABELS = {
     "centralized": "Centralized",
     "fedavg": "FedAvg",
     "fedprox": "FedProx",
-    "fedvga_v1": "FedVGA-v1",
-    "fedvga_v2": "FedVGA-v2",
-    "fedvga_v3": "FedVGA-v3",
+    "fedvga_v1": "FedVGA-v1 (Ours)",
+    "fedvga_v2": "FedVGA-v2 (Ours)",
+    "fedvga_v3": "FedVGA-v3 (Ours)",
 }
 
 # Set paths here if automatic discovery is not the selected paper checkpoint.
